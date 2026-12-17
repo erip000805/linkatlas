@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>mimic — OSINT link analysis</title>
+<link rel="stylesheet" href="/static/vendor/vis-network.min.css">
+<link rel="stylesheet" href="/static/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='26' font-size='26'>🕸</text></svg>">
+</head>
+<body>
+<div id="app">
+
+  <header id="topbar">
+    <div class="brand" title="mimic — Maltego-class OSINT graph">
+      <span class="brand-mark">🕸</span>
+      <span class="brand-name">mimic</span>
+      <span class="brand-sub">OSINT&nbsp;graph</span>
+    </div>
+
+    <div class="tb-group graph-controls">
+      <select id="graph-select" title="Active graph"></select>
+      <button id="btn-new-graph" class="ibtn" title="New graph">＋</button>
+      <button id="btn-rename-graph" class="ibtn" title="Rename graph">✎</button>
+      <button id="btn-delete-graph" class="ibtn danger" title="Delete graph">🗑</button>
+    </div>
+
+    <div class="tb-group edit-controls">
+      <button id="btn-undo" class="tbtn" title="Undo (⌘Z)">↶<span>Undo</span></button>
+      <button id="btn-redo" class="tbtn" title="Redo (⌘⇧Z)">↷<span>Redo</span></button>
+      <button id="btn-relayout" class="tbtn" title="Auto-layout graph">⚏<span>Layout</span></button>
+      <button id="btn-fit" class="tbtn" title="Fit view">⤢<span>Fit</span></button>
+    </div>
+
+    <div class="tb-spacer"></div>
+
+    <div class="tb-group io-controls">
+      <button id="btn-add-entity" class="tbtn" title="Add entity (⌘N)">＋<span>Entity</span></button>
+      <button id="btn-import" class="tbtn" title="Import JSON graph">⇪<span>Import</span></button>
+      <button id="btn-export" class="tbtn" title="Export graph">⇩<span>Export</span></button>
+      <button id="btn-settings" class="ibtn" title="Settings &amp; API keys">⚙</button>
+    </div>
+
+    <div class="credits" title="No licensing. No credits. Unlimited.">credits:&nbsp;<b>∞</b></div>
+  </header>
+
+  <main id="workspace">
+    <aside id="left-panel">
+      <div class="panel-tabs">
+        <button data-tab="transforms" class="ptab active">Transforms</button>
+        <button data-tab="entities" class="ptab">Entities</button>
+        <button data-tab="graphs" class="ptab">Graphs</button>
+      </div>
+      <div class="panel-tools" id="tf-tools">
+        <input id="tf-search" type="search" placeholder="Search transforms or entity types…" autocomplete="off">
+        <label class="chk"><input type="checkbox" id="tf-applicable-only"> applicable only</label>
+      </div>
+      <div class="panel-tools hidden" id="ent-tools">
+        <input id="ent-search" type="search" placeholder="Filter entity types…" autocomplete="off">
+      </div>
+      <div id="panel-transforms" class="panel-body"></div>
+      <div id="panel-entities" class="panel-body hidden"></div>
+      <div id="panel-graphs" class="panel-body hidden"></div>
+    </aside>
+
+    <section id="canvas-wrap">
+      <div id="canvas"></div>
+      <div id="canvas-empty" class="hidden">
+        <div class="empty-card">
+          <div class="empty-mark">🕸</div>
+          <h2>Empty graph</h2>
+          <p>Add an entity (＋ Entity, or double-click the canvas), then run transforms
+             from the left panel. Right-click any node for quick actions.</p>
+          <button id="empty-add" class="primary">＋ Add first entity</button>
+        </div>
+      </div>
+      <div id="sel-badge" class="hidden"></div>
+      <div id="zoom-ctl">
+        <button id="btn-zoom-in" title="Zoom in">＋</button>
+        <button id="btn-zoom-out" title="Zoom out">－</button>
+        <button id="btn-zoom-reset" title="Reset zoom">⊙</button>
+      </div>
+    </section>
+
+    <aside id="right-panel">
+      <div class="panel-head">
+        <span>Inspector</span>
+        <button id="btn-close-inspector" class="ibtn sm" title="Clear selection">✕</button>
+      </div>
+      <div id="inspector" class="panel-body"></div>
+    </aside>
+  </main>
+
+  <footer id="statusbar">
+    <span id="status-left" class="st-left">loading…</span>
+    <span id="status-run" class="st-run"></span>
+    <span id="status-right" class="st-right"></span>
+  </footer>
+
+</div>
+
+<div id="modal-root" class="hidden"></div>
+<div id="ctx-menu" class="hidden"></div>
+<div id="toast-root"></div>
+
+<script src="/static/vendor/vis-network.min.js"></script>
+<script src="/static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+# runtime data — contains user graphs AND any stored API keys
+*.db
+*.db-shm
+*.db-wal
+
+# python
+.venv/
+__pycache__/
+*.py[cod]
+
+# misc
+.DS_Store
