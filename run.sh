@@ -1,10 +1,10 @@
 #!/bin/sh
-# mimic — Maltego-class OSINT graph at http://127.0.0.1:8383
+# linkatlas — OSINT link-analysis graph at http://127.0.0.1:8383
 set -e
 cd "$(dirname "$0")"
 export PATH="/opt/homebrew/bin:$HOME/.local/bin:$PATH"
 if [ ! -x .venv/bin/python ]; then
-  echo "[mimic] creating venv + installing deps (first run)…"
+  echo "[linkatlas] creating venv + installing deps (first run)…"
   uv venv --python 3.12 .venv >/dev/null
   uv pip install --python .venv/bin/python -r requirements.txt >/dev/null
 fi

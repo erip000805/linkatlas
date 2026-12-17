@@ -1,4 +1,4 @@
-"""SQLite storage for mimic: graphs, entities, edges, undo/redo stacks,
+"""SQLite storage for linkatlas: graphs, entities, edges, undo/redo stacks,
 key-value settings, and a TTL response cache.
 
 Server is the source of truth: every mutation goes through here, wrapped in
@@ -12,7 +12,7 @@ import sqlite3
 import time
 from pathlib import Path
 
-DB_PATH = Path(__file__).resolve().parent.parent / "mimic.db"
+DB_PATH = Path(__file__).resolve().parent.parent / "linkatlas.db"
 HISTORY_CAP = 40
 
 SCHEMA = """

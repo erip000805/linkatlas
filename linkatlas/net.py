@@ -23,7 +23,7 @@ import requests
 from . import db
 
 UA = {"User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) "
-                    "AppleWebKit/537.36 (KHTML, like Gecko) mimic/2.0"}
+                    "AppleWebKit/537.36 (KHTML, like Gecko) linkatlas/2.0"}
 
 # minimum seconds between requests to a host (free-tier courtesy limits)
 HOST_MIN_INTERVAL = {

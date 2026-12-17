@@ -1,5 +1,5 @@
 /* =================================================================════
-   mimic — Maltego-class OSINT graph. Front-end SPA (vanilla JS + vis-network).
+   linkatlas — OSINT link-analysis graph. Front-end SPA (vanilla JS + vis-network).
    No build step, no framework, no licensing gates. Server = source of truth.
    =================================================================════ */
 'use strict';
@@ -700,8 +700,8 @@ async function exportGraph(fmt) {
 }
 function importGraph() {
   const body = el('div');
-  body.innerHTML = `<div class="field"><label>JSON file (mimic export)</label><input type="file" id="im-file" accept=".json,application/json"></div>
-    <div class="field"><label>or paste JSON</label><textarea id="im-text" rows="8" placeholder='{"format":"mimic-graph",...}'></textarea></div>
+  body.innerHTML = `<div class="field"><label>JSON file (linkatlas export)</label><input type="file" id="im-file" accept=".json,application/json"></div>
+    <div class="field"><label>or paste JSON</label><textarea id="im-text" rows="8" placeholder='{"format":"linkatlas-graph",...}'></textarea></div>
     <div class="field"><label>Mode</label><select id="im-mode"><option value="current">Merge into current graph</option><option value="new">Create new graph</option></select></div>`;
   let closeFn;
   const ok = button('Import', 'ok', async () => {
@@ -710,7 +710,7 @@ function importGraph() {
       const file = $('#im-file', body).files[0];
       if (file) data = JSON.parse(await file.text());
       else data = JSON.parse($('#im-text', body).value);
-      if (data.format !== 'mimic-graph') throw new Error('not a mimic-graph export (missing format field)');
+      if (data.format !== 'linkatlas-graph') throw new Error('not a linkatlas-graph export (missing format field)');
       let gid = state.graphId;
       if ($('#im-mode', body).value === 'new') { const g = await api('/api/graphs', { method: 'POST', body: { name: data.name || 'Imported Graph' } }); gid = g.graph.id; }
       const r = await api(`/api/graphs/${gid}/import`, { method: 'POST', body: { data } });
@@ -733,7 +733,7 @@ async function openSettings() {
     ['virustotal_api_key', 'VirusTotal key', 'reserved for future transforms'],
     ['censys_api_key', 'Censys key', 'reserved for future transforms'],
   ];
-  let html = `<div class="hint" style="margin-bottom:12px">Optional API keys. Stored server-side in the local mimic.db — never sent anywhere except the owning API. mimic itself has no license and no credit limits.</div>`;
+  let html = `<div class="hint" style="margin-bottom:12px">Optional API keys. Stored server-side in the local linkatlas.db — never sent anywhere except the owning API. linkatlas itself has no license and no credit limits.</div>`;
   rows.forEach(([k, label, hint]) => {
     const s = cfg.settings[k] || { set: false };
     html += `<div class="set-row"><div class="lbl"><b>${esc(label)}</b><small>${esc(hint)}</small></div>

@@ -1,10 +1,13 @@
-# mimic — Maltego-class OSINT link-analysis graph
+# linkatlas — OSINT link-analysis graph
 
-A full local replica of the Maltego workflow — entity graph, pivot transforms,
-evidence nodes — with **no licensing, no credit limits, no account**: every
-transform runs for every matching entity, forever, on your machine.
+A local workbench for OSINT link analysis: build an evidence graph of entities
+(domains, IPs, people, emails, …) and pivot between them with 52 built-in
+transforms. The interaction model works in a similar manner to desktop
+link-analysis suites — select an entity, run a transform, pivot on the results —
+except everything runs on your machine, with **no licensing, no credit limits
+and no account**: every transform runs for every matching entity, forever.
 
-![mimic screenshot](docs/screenshot.png)
+![linkatlas screenshot](docs/screenshot.png)
 
 ## Run
 
@@ -54,21 +57,20 @@ on `PATH` or `~/.local/bin` (powers the social-profile sweep).
 
 ⚙ in the toolbar stores optional API keys **server-side** (SQLite, masked in
 the UI, never sent to the browser raw): Shodan, OTX, VirusTotal, Censys.
-mimic is fully usable without any of them — key-free sources cover most
-transforms. Also stores a non-secret `default_region` (phone national-format
+linkatlas is fully usable without any of them — key-free sources cover most
+transforms. It also stores a non-secret `default_region` (phone national-format
 fallback, default `US`).
 
 ## Architecture
 
 ```
 server.py            uvicorn entry
-mimic/api.py         FastAPI: graph CRUD + undo/redo, run engine + SSE, exports, settings
-mimic/db.py          SQLite schema, snapshots/undo, cache, kv
-mimic/net.py         HTTP/WHOIS/TLS/port helpers, throttle + TTL cache
-mimic/models.py      entity catalog, normalization, type detection
-mimic/transforms/    52 transforms (dns/whois/web/net/people/misc)
+linkatlas/api.py     FastAPI: graph CRUD + undo/redo, run engine + SSE, exports, settings
+linkatlas/db.py      SQLite schema, snapshots/undo, cache, kv
+linkatlas/net.py     HTTP/WHOIS/TLS/port helpers, throttle + TTL cache
+linkatlas/models.py  entity catalog, normalization, type detection
+linkatlas/transforms/ 52 transforms (dns/whois/web/net/people/misc)
 static/              vanilla-JS SPA + vendored vis-network 9.1.9 (no build step)
-legacy_v1/           the original v1 (archived)
 ```
 
 ## Notes & honest edges
@@ -76,8 +78,8 @@ legacy_v1/           the original v1 (archived)
 - crt.sh is intermittently busy (retried; errors surface in-UI).
 - OTX's key-free tier can 403 — plug in a free OTX key in Settings if it does.
 - Organization values are lowercased for dedup; display follows suit.
-- The database (`mimic.db`) holds your graphs *and* any API keys — it is
+- The database (`linkatlas.db`) holds your graphs *and* any API keys — it is
   git-ignored; delete it to start fresh.
 
-Built 2026-12-16 as a from-scratch replica (the name was unclaimed on
-GitHub/PyPI at the time). v2 same day: full enterprise rebuild.
+Built 2026-12. Runs fully offline-capable for cached lookups; live sources
+require outbound network.

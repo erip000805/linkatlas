@@ -13,7 +13,7 @@ def geo_search(value, ctx):
     data, err = net.get_json_cached(
         "nominatim", "https://nominatim.openstreetmap.org/search", ttl=7 * 86400,
         params={"q": q, "format": "json", "limit": "1"}, timeout=15,
-        headers={"User-Agent": "mimic/2.0 (local OSINT graph tool)"},
+        headers={"User-Agent": "linkatlas/2.0 (local OSINT graph tool)"},
         valid=lambda d: bool(d))
     if err:
         return {"results": [], "error": f"nominatim: {err}"}
@@ -43,7 +43,7 @@ def geo_reverse(value, ctx):
     data, err = net.get_json_cached(
         "nominatim-rev", "https://nominatim.openstreetmap.org/reverse", ttl=7 * 86400,
         params={"lat": lat, "lon": lon, "format": "json"}, timeout=15,
-        headers={"User-Agent": "mimic/2.0 (local OSINT graph tool)"},
+        headers={"User-Agent": "linkatlas/2.0 (local OSINT graph tool)"},
         valid=lambda d: bool(d) and not d.get("error"))
     if err:
         return {"results": [], "error": f"nominatim: {err}"}

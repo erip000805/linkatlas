@@ -1,4 +1,4 @@
-"""mimic API — FastAPI app: graph CRUD with undo/redo, transform run engine
+"""linkatlas API — FastAPI app: graph CRUD with undo/redo, transform run engine
 with SSE progress, exports (JSON/GraphML/GEXF), settings, cache stats.
 
 No licensing, no credits, no gates: every registered transform runs for every
@@ -28,7 +28,7 @@ SECRET_KEYS = {"shodan_api_key", "virustotal_api_key", "censys_api_key", "otx_ap
 CONFIG_KEYS = {"default_region"}
 CONFIG_DEFAULTS = {"default_region": "US"}
 
-app = FastAPI(title="mimic — Maltego-class OSINT graph", version="2.0.0")
+app = FastAPI(title="linkatlas — OSINT link-analysis graph", version="2.0.0")
 
 
 @app.on_event("startup")
@@ -243,7 +243,7 @@ def graph_export(gid: int, format: str = "json"):
     name = st["graph"]["name"]
     if format == "json":
         doc = {
-            "format": "mimic-graph", "version": 1, "name": name,
+            "format": "linkatlas-graph", "version": 1, "name": name,
             "exported": time.strftime("%Y-%m-%dT%H:%M:%S"),
             "entities": [{k: e[k] for k in ("type", "value", "props", "note", "label", "x", "y")}
                          | {"props": json.loads(e["props"] or "{}")} for e in st["entities"]],
@@ -308,8 +308,8 @@ def graph_export(gid: int, format: str = "json"):
 @app.post("/api/graphs/{gid}/import")
 def graph_import(gid: int, body: ImportIn):
     data = body.data or {}
-    if data.get("format") != "mimic-graph":
-        raise HTTPException(400, "not a mimic-graph export")
+    if data.get("format") != "linkatlas-graph":
+        raise HTTPException(400, "not a linkatlas-graph export")
 
     def _fn(c):
         for e in data.get("entities", []):

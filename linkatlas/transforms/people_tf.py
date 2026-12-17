@@ -15,7 +15,7 @@ import requests
 from .. import db, net
 from . import R, tf
 
-UA = {"User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) mimic/2.0"}
+UA = {"User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) linkatlas/2.0"}
 
 PROBE_SITES = [
     ("github", "https://github.com/{u}"),
@@ -268,8 +268,8 @@ def email_smtp_verify(value, ctx):
     for _, mx in mxs[:2]:
         try:
             s = smtplib.SMTP(mx, 25, timeout=10)
-            s.ehlo("mimic.probe")
-            code, _ = s.docmd("MAIL", "FROM:<probe@mimic.local>")
+            s.ehlo("linkatlas.probe")
+            code, _ = s.docmd("MAIL", "FROM:<probe@linkatlas.local>")
             if code == 250:
                 code, resp = s.docmd("RCPT", f"TO:<{email}>")
                 verdict = "accepted" if code in (250, 251) else \

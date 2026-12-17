@@ -10,3 +10,5 @@ __pycache__/
 
 # misc
 .DS_Store
+# archived v1 (internal history, not part of the public tool)
+/legacy_v1/

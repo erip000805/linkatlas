@@ -1,5 +1,5 @@
-"""mimic server entry — `uvicorn server:app` (see run.sh)."""
-from mimic.api import app  # noqa: F401
+"""linkatlas server entry — `uvicorn server:app` (see run.sh)."""
+from linkatlas.api import app  # noqa: F401
 
 if __name__ == "__main__":
     import uvicorn
